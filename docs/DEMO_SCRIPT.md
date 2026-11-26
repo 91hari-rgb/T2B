@@ -1,6 +1,6 @@
-# Demo Script (about 15 minutes)
+# Demo Script (about 20 minutes)
 
-**Storyline:** follow one 35,000 MT gasoline cargo from deal to truck rack, and show what happens at each hand-off that used to need EBS, Excel or a phone call.
+**Storyline:** follow one 35,000 MT gasoline cargo from deal to truck rack to forecourt to bank, and show what happens at each hand-off that used to need EBS, Excel, Navision or a phone call.
 
 ## 1. Control Tower (2 min)
 - The value-chain strip mirrors the A–F process flow. Phase 1 covers A–D, which is 70% of the weight.
@@ -30,6 +30,18 @@
 2. **Load & Trip Planning:** the trips are already built. Show compartment allocation (no product mixing) and the drop sequence map. Click **Create load order → FuelFacs**.
 3. **Bay / Slot Scheduling:** the new truck appears as *Queued* on the first feasible bay after now.
 
-## 6. Close (1 min)
+## 6. Module E: Retail Operations (3 min)
+1. **Forecourt & Fuel Sales:** sales by grade per station come straight from the forecourt, with no Namos export. Point out the offline dispenser at ST-1052.
+2. **Wet-stock Reconciliation:** ST-1052 Diesel is pre-selected and shows FAIL: 14 consecutive days of loss crossing the 1% + 130 gal line. Click **Open investigation** or **Isolate tank**. Click a PASS tank to compare.
+3. **Non-Fuel:** C-store, lube and carwash per station. Order a low-stock SKU.
+4. **Retail Integrations:** the 5 integrations, going from about 17 legacy links to 5 managed connectors.
+
+## 7. Module F: Bank & Revenue (3 min)
+1. **Shift Close:** 5 of 8 shifts closed automatically. Open ST-1047 (cash short AED 150) and click **Approve after recount**.
+2. **Settlement Reconciliation:** three exceptions (fleet amount mismatch, acquirer over-charged MDR, unsettled aggregator) and an unidentified bank credit that the platform suggests linking to ST-1034.
+3. **GL Sub-ledger & Posting:** show a balanced journal (revenue net of VAT, tender receivables, over/short). Click **Post 6 ready**. ST-1034 and ST-1083 stay blocked until their shifts are approved.
+4. **Cash Cycle & Reporting:** days from sale to cash, legacy vs target. The reconciled day moves from T+3–5 to T+1.
+
+## 8. Close (1 min)
 - **Integration Hub:** connectors, event topics and the 11-application rationalisation table.
-- **Architecture:** principles, phasing and NFRs. Phase 2 adds E (Retail) and F (Bank & Revenue) on the same backbone.
+- **Architecture:** principles, phasing and NFRs. Phases 1 and 2 run on the same backbone. Phase 3 switches off EBS (OSA).

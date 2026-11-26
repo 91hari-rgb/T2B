@@ -12,9 +12,16 @@ const layers: { name: string; boxes: { t: string; hl?: boolean; legacy?: boolean
       { t: 'D · Replenishment Forecasting', hl: true }, { t: 'D · Load & Route Optimisation', hl: true }, { t: 'D · Bay Scheduling', hl: true },
     ],
   },
+  {
+    name: 'Domain services (Phase 2)',
+    boxes: [
+      { t: 'E1 · Forecourt & Fuel Sales', hl: true }, { t: 'E1 · Station Wet-stock', hl: true }, { t: 'E2 · C-Store / Lube / Carwash', hl: true }, { t: 'E · Loyalty & Pricing at site', hl: true },
+      { t: 'F · Shift Close & Cash', hl: true }, { t: 'F · Settlement Matching', hl: true }, { t: 'F · Revenue Sub-ledger', hl: true },
+    ],
+  },
   { name: 'Shared platform services', boxes: [{ t: 'Master data (products, sites, tanks, counterparties)' }, { t: 'Workflow & DoA approvals' }, { t: 'Rules engine' }, { t: 'Audit & lineage' }, { t: 'Document mgmt (B/L, SOF, COA)' }, { t: 'Notifications' }] },
   { name: 'Event backbone & data', boxes: [{ t: 'Event streaming (Kafka) + schema registry' }, { t: 'Operational DBs per service (PostgreSQL)' }, { t: 'Time-series store (ATG telemetry)' }, { t: 'Lakehouse & analytics / ML' }] },
-  { name: 'Integration & edge', boxes: [{ t: 'iPaaS adapters' }, { t: 'OT edge gateway (OPC-UA / MQTT)' }, { t: 'Oracle Fusion (ERP / Finance)' }, { t: 'ATG' }, { t: 'FuelFacs / TAS' }, { t: 'Gantry PLCs' }, { t: 'Platts / Argus' }, { t: 'AIS / Port community' }, { t: 'Oracle EBS (OSA): sunset via CDC', legacy: true }] },
+  { name: 'Integration & edge', boxes: [{ t: 'iPaaS adapters' }, { t: 'OT edge gateway (OPC-UA / MQTT)' }, { t: 'Oracle Fusion (ERP / Finance)' }, { t: 'ATG' }, { t: 'FuelFacs / TAS' }, { t: 'Gantry PLCs' }, { t: 'Platts / Argus' }, { t: 'AIS / Port community' }, { t: 'Station edge agent' }, { t: 'Loyalty' }, { t: 'Banks & acquirers' }, { t: 'Aggregators' }, { t: 'Navision / Namos: sunset', legacy: true }, { t: 'Oracle EBS (OSA): sunset via CDC', legacy: true }] },
 ];
 
 export default function Architecture() {
@@ -47,8 +54,9 @@ export default function Architecture() {
           </Card>
           <Card title="Phasing">
             <div className="small" style={{ lineHeight: 1.8 }}>
-              <b>Phase 1 (this demo):</b> Midstream A–D, 70% of the process weight. Integration hub, Fusion, ATG and TAS adapters.<br />
-              <b>Phase 2:</b> Downstream E (Retail Fuel and Non-Fuel Ops) and F (Bank and Revenue Realisation). This consolidates Navision/Namos, loyalty, bank and aggregator integrations.
+              <b>Phase 1:</b> Midstream A–D, 70% of the process weight. Integration hub, Fusion, ATG and TAS adapters.<br />
+              <b>Phase 2:</b> Downstream E (Retail Fuel and Non-Fuel Ops) and F (Bank and Revenue Realisation). Replaces Navision/Namos and moves the 5 retail integrations onto managed connectors.<br />
+              <b>Phase 3:</b> EBS (OSA) decommissioned, then optimisation and AI (demand sensing, dynamic pricing, VRP routing, leak prediction).
             </div>
           </Card>
           <Card title="Non-functional targets">

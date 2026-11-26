@@ -11,8 +11,8 @@ const chain = [
   { code: 'B', to: '/logistics', t: 'Source → Terminal', m: '6 movements active · 1 loss claim', w: '15%' },
   { code: 'C', to: '/terminal', t: 'Depot / Terminal', m: '13 tanks live · 3 recon exceptions', w: '20%' },
   { code: 'D', to: '/loading', t: 'Truck Loading', m: 'Auto-replenishment running', w: '15%' },
-  { code: 'E', to: '', t: 'Retail Operations', m: 'Phase 2', w: '15%' },
-  { code: 'F', to: '', t: 'Bank & Revenue', m: 'Phase 2', w: '15%' },
+  { code: 'E', to: '/retail', t: 'Retail Operations', m: '8 stations · 1 wet-stock FAIL', w: '15%' },
+  { code: 'F', to: '/revenue', t: 'Bank & Revenue', m: '5/8 shifts auto-closed', w: '15%' },
 ];
 
 const journey = [
@@ -23,6 +23,8 @@ const journey = [
   { mod: 'C', title: 'Discharging into JA-T101', meta: '1,650 m³/h · VCF 0.97740 @ 33.4°C · live ATG', done: false },
   { mod: 'C', title: 'Outturn & receipt reconciliation', meta: 'GSV @15°C vs B/L → transfer-loss check → Fusion receipt', done: false },
   { mod: 'D', title: 'Retail replenishment loads', meta: 'Auto-triggered orders draw from JA-T101/T102 via gantry', done: false },
+  { mod: 'E', title: 'Sold at the forecourt', meta: 'Delivery BOL vs station ATG · meter sales by grade · wet-stock recon', done: false },
+  { mod: 'F', title: 'Cash realised and posted', meta: 'Shift close · acquirer settlement match · journal to Fusion GL', done: false },
 ];
 
 export default function ControlTower() {
@@ -42,7 +44,7 @@ export default function ControlTower() {
       <div className="page-header">
         <div>
           <h1>Fuel Value Chain Control Tower</h1>
-          <p className="muted">One operational picture from contract to truck rack. Phase 1 covers Midstream modules A–D, 70% of process weight.</p>
+          <p className="muted">One operational picture from supply contract to cash in the bank. Midstream A–D (Phase 1, 70% of process weight) and Downstream E–F (Phase 2, 30%).</p>
         </div>
       </div>
 
@@ -97,6 +99,8 @@ export default function ControlTower() {
           <div className="alert alert-bad"><AlertTriangle size={16} /><div><b>SH-88412 MT Gulf Pearl</b> transfer loss 0.42% exceeds the 0.30% tolerance. <Link to="/logistics">Open →</Link></div></div>
           <div className="alert alert-warn"><AlertTriangle size={16} /><div><b>JA-T202 (Emdad)</b> gain/loss −0.52% of throughput. <Link to="/terminal">Open →</Link></div></div>
           <div className="alert alert-warn"><AlertTriangle size={16} /><div><b>ST-1083 ULP95</b> under 1 day of cover. Auto-order raised. <Link to="/loading">Open →</Link></div></div>
+          <div className="alert alert-bad"><AlertTriangle size={16} /><div><b>ST-1052 Diesel</b> wet-stock FAIL: 14 days of consecutive loss. Possible leak. <Link to="/retail">Open →</Link></div></div>
+          <div className="alert alert-warn"><AlertTriangle size={16} /><div><b>ST-1047</b> shift B cash short by AED 150. <Link to="/revenue">Open →</Link></div></div>
           <div className="alert alert-info"><AlertTriangle size={16} /><div><b>Fuel Dec-26</b> supply 6% short of demand. Spot RFQ recommended.</div></div>
         </Card>
       </div>

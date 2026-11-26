@@ -28,6 +28,10 @@ const templates: Omit<DomainEvent, 'id' | 'ts'>[] = [
   { topic: 'gantry.bay.status', source: 'Gantry PLC', summary: 'Bay 3 meter M3-2 heartbeat latency 2.1s (degraded)', severity: 'warn' },
   { topic: 'commercial.claim.updated', source: 'Laytime Engine', summary: 'VY-26-1163 demurrage claim disputed by owner — counter-offer received', severity: 'warn' },
   { topic: 'telemetry.fleet.geofence', source: 'Telematics', summary: 'TK-24 entered geofence ST-1047 Dubai Marina Walk · e-seal intact', severity: 'info' },
+  { topic: 'retail.shift.closed', source: 'Revenue Engine', summary: 'ST-1021 shift B auto-closed · 6 tenders balanced · journal JE-RTL ready', severity: 'ok' },
+  { topic: 'retail.wetstock.alert', source: 'Wet-stock Engine', summary: 'ST-1052 DSL cumulative loss −1,019 L exceeds 1% + 130 gal threshold', severity: 'warn' },
+  { topic: 'bank.settlement.received', source: 'Acquirer A', summary: 'Settlement file 26-Nov: 16 batches · net AED 61,904 · 1 fee variance', severity: 'info' },
+  { topic: 'loyalty.points.redeemed', source: 'Loyalty', summary: 'ST-1047 redemption 1,200 pts = AED 12.00 at C-store', severity: 'info' },
   { topic: 'fin.ar.invoice', source: 'Oracle Fusion', summary: 'Throughput invoice LS-0007 (Emdad) AED 364,800 created', severity: 'ok' },
 ];
 

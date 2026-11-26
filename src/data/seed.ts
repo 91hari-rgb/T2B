@@ -369,7 +369,7 @@ export const baySlots: BaySlot[] = [
 export interface IntegrationEndpoint {
   id: string;
   name: string;
-  kind: 'ERP' | 'OT / Telemetry' | 'Terminal Automation' | 'Market Data' | 'Logistics' | 'Legacy (sunset)';
+  kind: 'ERP' | 'OT / Telemetry' | 'Terminal Automation' | 'Market Data' | 'Logistics' | 'Retail Partner' | 'Legacy (sunset)';
   pattern: string;
   direction: 'Inbound' | 'Outbound' | 'Bi-directional';
   modules: string[];
@@ -388,7 +388,11 @@ export const integrations: IntegrationEndpoint[] = [
   { id: 'platts', name: 'S&P Global Platts / Argus', kind: 'Market Data', pattern: 'Market data API (daily assessments)', direction: 'Inbound', modules: ['A'], status: 'Healthy', msgsToday: 146, latencyMs: 300 },
   { id: 'ais', name: 'Vessel AIS & Port Community System', kind: 'Logistics', pattern: 'Streaming API', direction: 'Inbound', modules: ['A', 'B'], status: 'Healthy', msgsToday: 9_420, latencyMs: 1_200 },
   { id: 'telematics', name: 'Fleet Telematics (GPS / e-seals)', kind: 'Logistics', pattern: 'MQTT', direction: 'Inbound', modules: ['B', 'D'], status: 'Healthy', msgsToday: 212_880, latencyMs: 700 },
-  { id: 'ebs', name: 'Oracle EBS (OSA)', kind: 'Legacy (sunset)', pattern: 'Strangler-fig read-only sync (CDC)', direction: 'Inbound', modules: ['A', 'B', 'C', 'D'], status: 'Sunset in progress', msgsToday: 3_150, latencyMs: 5_400 },
+  { id: 'loyalty', name: 'Customer Loyalty Platform', kind: 'Retail Partner', pattern: 'REST adapter (earn/burn, liability events)', direction: 'Bi-directional', modules: ['E', 'F'], status: 'Healthy', msgsToday: 38_204, latencyMs: 260 },
+  { id: 'banks', name: 'Banks & Acquirers (cards, wallets, CIT)', kind: 'Retail Partner', pattern: 'Settlement files + camt.053 / MT940 via bank connector', direction: 'Inbound', modules: ['F'], status: 'Healthy', msgsToday: 1_140, latencyMs: 900 },
+  { id: 'aggregators', name: 'Aggregators (fleet cards, mobility apps)', kind: 'Retail Partner', pattern: 'Partner API / SFTP → canonical settlement', direction: 'Bi-directional', modules: ['E', 'F'], status: 'Degraded', msgsToday: 6_870, latencyMs: 1_900 },
+  { id: 'forecourt', name: 'Station edge agent (FCC, POS, ATG)', kind: 'OT / Telemetry', pattern: 'MQTT store-and-forward (72h buffer)', direction: 'Bi-directional', modules: ['E'], status: 'Healthy', msgsToday: 402_118, latencyMs: 650 },
+  { id: 'ebs', name: 'Oracle EBS (OSA)', kind: 'Legacy (sunset)', pattern: 'Strangler-fig read-only sync (CDC)', direction: 'Inbound', modules: ['A', 'B', 'C', 'D', 'E', 'F'], status: 'Sunset in progress', msgsToday: 3_150, latencyMs: 5_400 },
 ];
 
 export interface LegacyApp {
@@ -410,5 +414,5 @@ export const legacyApps: LegacyApp[] = [
   { name: 'ATG', modules: 'C, D', disposition: 'Integrate', replacedBy: 'Telemetry Edge → Event Stream', phase1Progress: 80 },
   { name: 'TechnipFMC (FuelFacs)', modules: 'D', disposition: 'Integrate', replacedBy: 'TAS Adapter', phase1Progress: 65 },
   { name: 'Gantry Automation Solutions', modules: 'D', disposition: 'Integrate', replacedBy: 'Via TAS Adapter', phase1Progress: 50 },
-  { name: 'Navision / Namos (Retail)', modules: 'E, F', disposition: 'Retain (Phase 2)', replacedBy: 'Phase 2 — Retail & Revenue', phase1Progress: 0 },
+  { name: 'Navision / Namos (Retail back office)', modules: 'E, F', disposition: 'Replace', replacedBy: 'Retail Ops (E) + Revenue sub-ledger (F)', phase1Progress: 35 },
 ];

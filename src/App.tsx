@@ -9,6 +9,8 @@ import TerminalStorage from './modules/TerminalStorage';
 import TruckLoading from './modules/TruckLoading';
 import IntegrationHub from './modules/IntegrationHub';
 import Architecture from './modules/Architecture';
+import RetailOps from './modules/RetailOps';
+import Revenue from './modules/Revenue';
 import type { LOB } from './data/seed';
 
 const modules = [
@@ -24,6 +26,8 @@ const titles: Record<string, string> = {
   '/logistics': 'B · Source to Terminal',
   '/terminal': 'C · Depot / Terminal Storage',
   '/loading': 'D · Truck Loading',
+  '/retail': 'E · Retail Operations',
+  '/revenue': 'F · Bank & Revenue Realisation',
   '/integrations': 'Integration Hub',
   '/architecture': 'Platform Architecture',
 };
@@ -74,12 +78,12 @@ export default function App() {
           </NavLink>
         ))}
         <div className="nav-sec">Downstream · Phase 2</div>
-        <span className="nav-link phase2" title="Planned for Phase 2">
+        <NavLink to="/retail" className="nav-link">
           <span className="nav-code">E</span> <span className="nav-label">Retail Operations</span>
-        </span>
-        <span className="nav-link phase2" title="Planned for Phase 2">
+        </NavLink>
+        <NavLink to="/revenue" className="nav-link">
           <span className="nav-code">F</span> <span className="nav-label">Bank & Revenue</span>
-        </span>
+        </NavLink>
         <div className="nav-sec">Platform</div>
         <NavLink to="/integrations" className="nav-link">
           <Network size={18} /> <span className="nav-label">Integration Hub</span>
@@ -88,7 +92,7 @@ export default function App() {
           <Layers size={18} /> <span className="nav-label">Architecture</span>
         </NavLink>
         <div className="nav-foot">
-          Demo build · Phase 1 (A–D)
+          Demo build · Phases 1–2 (A–F)
           <br />
           Synthetic data · Not for operational use
         </div>
@@ -122,6 +126,8 @@ export default function App() {
             <Route path="/logistics" element={<SourceToTerminal />} />
             <Route path="/terminal" element={<TerminalStorage />} />
             <Route path="/loading" element={<TruckLoading />} />
+            <Route path="/retail" element={<RetailOps />} />
+            <Route path="/revenue" element={<Revenue />} />
             <Route path="/integrations" element={<IntegrationHub />} />
             <Route path="/architecture" element={<Architecture />} />
           </Routes>
