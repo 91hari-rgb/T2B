@@ -56,7 +56,9 @@ export default function App() {
   const { lob, setLob, live, setLive } = useStore();
   const { isDark, toggle } = useTheme();
   const loc = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [loc.pathname]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [loc.pathname]);
 
   return (
     <div className="shell">

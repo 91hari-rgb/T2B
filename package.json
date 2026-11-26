@@ -2,14 +2,15 @@
   "name": "fuelstream-one",
   "private": true,
   "version": "0.1.0",
-  "description": "FuelStream One — unified Midstream-to-Downstream fuel value chain platform (Phase 1 demo: Modules A–D)",
+  "description": "FuelStream One \u2014 unified Midstream-to-Downstream fuel value chain platform (Phase 1 demo: Modules A\u2013D)",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "typecheck": "tsc -b"
+    "typecheck": "tsc -b",
+    "build:artifact": "tsc -b && vite build --mode artifact && node scripts/build-artifact.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.460.0",
